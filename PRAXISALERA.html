@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <title>Fußreflexzonenmassage – Michaela Wettstein</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.6;
+      color: #3b2b22;
+      background-color: #f6f1e9;
+    }
+    a { color: #2f7f36; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(246, 241, 233, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid #e1d5c5;
+    }
+    .container {
+      width: 100%;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.8rem 0;
+    }
+    .logo-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    .logo-wrap img {
+      height: 40px;
+      width: 40px;
+      object-fit: contain;
+    }
+    .nav-links {
+      display: flex;
+      gap: 1.2rem;
+      font-size: 0.95rem;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    /* Hero */
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: 2rem;
+      padding: 2.5rem 0 2rem;
+      align-items: center;
+    }
+    .hero-text h1 {
+      font-size: clamp(2.1rem, 3vw, 2.7rem);
+      color: #5d7d2c;
+      margin-bottom: 0.6rem;
+    }
+    .hero-text h2 {
+      font-size: 1.15rem;
+      font-weight: 500;
+      margin-bottom: 1rem;
+    }
+    .hero-text p {
+      margin-bottom: 1rem;
+    }
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: 0.4rem 0 1.4rem;
+    }
+    .badge {
+      background: #e6f0df;
+      border-radius: 999px;
+      padding: 0.25rem 0.8rem;
+      font-size: 0.8rem;
+      border: 1px solid #c5d5ba;
+    }
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      align-items: center;
+    }
+    .btn-primary {
+      background: #4f8b36;
+      color: #fff;
+      border-radius: 999px;
+      padding: 0.7rem 1.5rem;
+      border: none;
+      font-size: 0.95rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .btn-primary:hover {
+      background: #447930;
+    }
+    .hero-cta small {
+      font-size: 0.9rem;
+    }
+    .hero-img {
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+    }
+    .hero-img img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+    }
+
+    /* Sections */
+    section {
+      padding: 2.5rem 0;
+      border-top: 1px solid #eadfce;
+    }
+    section:nth-of-type(even) {
+      background: #f1e7d9;
+    }
+    h3.section-title {
+      font-size: 1.5rem;
+      margin-bottom: 1.2rem;
+      color: #5d412a;
+    }
+    .two-col {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 2rem;
+      align-items: start;
+    }
+    ul {
+      padding-left: 1.1rem;
+    }
+    li {
+      margin-bottom: 0.4rem;
+    }
+
+    /* Gallery */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 1.4rem;
+    }
+    .gallery img {
+      width: 100%;
+      border-radius: 14px;
+      object-fit: cover;
+      border: 1px solid #e0d4c3;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.12);
+    }
+    .gallery figcaption {
+      margin-top: 0.3rem;
+      font-size: 0.85rem;
+      text-align: center;
+      color: #6a5443;
+    }
+
+    /* Terminbereich */
+    .booking-box {
+      background: #ffffff;
+      border-radius: 18px;
+      padding: 1.8rem;
+      box-shadow: 0 10px 26px rgba(0,0,0,0.12);
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: 1.6rem;
+      align-items: center;
+    }
+    .booking-box h3 {
+      margin-bottom: 0.7rem;
+      font-size: 1.4rem;
+      color: #4f8b36;
+    }
+    .booking-box p {
+      margin-bottom: 0.7rem;
+    }
+    .booking-note {
+      font-size: 0.9rem;
+      color: #7a675a;
+    }
+    .booking-visual {
+      text-align: center;
+    }
+    .booking-visual img {
+      max-width: 220px;
+      width: 100%;
+      border-radius: 14px;
+      border: 1px solid #e0d4c3;
+      background: #f7eee4;
+    }
+
+    footer {
+      padding: 1.5rem 0 2rem;
+      font-size: 0.85rem;
+      color: #7c6756;
+      text-align: center;
+    }
+
+    @media (max-width: 840px) {
+      .hero, .two-col, .booking-box {
+        grid-template-columns: 1fr;
+      }
+      .hero {
+        padding-top: 1.6rem;
+      }
+      .nav-links {
+        justify-content: flex-start;
+        padding-top: 0.4rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container nav">
+    <div class="logo-wrap">
+      <!-- Logo / Buddha-Bild -->
+      <img src="bilder/logo-buddha.png" alt="Logo Fußreflexzonenmassage Michaela Wettstein">
+      <div>
+        <strong>Michaela Wettstein</strong><br>
+        <small>Diplomierte Fussreflexzonen-Masseurin</small>
+      </div>
+    </div>
+    <nav class="nav-links">
+      <a href="#schmerzpatienten">Schmerzpatient:innen</a>
+      <a href="#praxis">Meine Praxis</a>
+      <a href="#geschichte">Meine Geschichte</a>
+      <a href="#bilder">Bilder</a>
+      <a href="#termin">Termin buchen</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- Hero -->
+  <div class="container hero">
+    <div class="hero-text">
+      <h1>Fußreflexzonenmassage</h1>
+      <h2>Spüre neue Energie &amp; innere Ruhe – auch bei Schmerzen.</h2>
+      <p>
+        Sanfte Berührung für Entspannung, Balance und Wohlbefinden.
+        Bei mir stehst Du mit Deinen Bedürfnissen im Mittelpunkt – besonders,
+        wenn Du als Schmerzpatient:in nach natürlicher Unterstützung suchst.
+      </p>
+      <div class="hero-badges">
+        <span class="badge">Löst Verspannungen</span>
+        <span class="badge">Aktiviert Selbstheilungskräfte</span>
+        <span class="badge">Bringt Körper &amp; Seele ins Gleichgewicht</span>
+      </div>
+      <div class="hero-cta">
+        <a href="tel:+41799292288">
+          <button class="btn-primary">
+            ☎ Termin buchen &nbsp; 079&nbsp;929&nbsp;22&nbsp;88
+          </button>
+        </a>
+        <small>Ich freue mich, Dich in meiner Praxis zu begrüßen.</small>
+      </div>
+    </div>
+    <div class="hero-img">
+      <!-- Dein Praxis-/Flyerbild -->
+      <img src="bilder/flyer-vorne.jpg" alt="Michaela Wettstein – Fußreflexzonenmassage mit Blick aufs Meer">
+    </div>
+  </div>
+
+  <!-- Schmerzpatienten -->
+  <section id="schmerzpatienten">
+    <div class="container two-col">
+      <div>
+        <h3 class="section-title">Für Schmerzpatient:innen</h3>
+        <p>
+          Fußreflexzonenmassage kann eine wertvolle Begleitung sein bei
+          wiederkehrenden Beschwerden wie:
+        </p>
+        <ul>
+          <li>Rücken- und Nackenschmerzen</li>
+          <li>Kopf- und Migränebeschwerden</li>
+          <li>Gelenkschmerzen und Muskelverspannungen</li>
+          <li>Stressbedingten Schmerzen und innerer Unruhe</li>
+        </ul>
+        <p>
+          Mit gezielten Griffen und sanften Impulsen rege ich die Reflexzonen
+          Deiner Füße an. So unterstütze ich Deinen Körper dabei,
+          Blockaden zu lösen, neue Energie zu finden und tiefere Entspannung
+          zu erleben.
+        </p>
+      </div>
+      <div>
+        <h3 class="section-title">Dein Wohlbefinden im Mittelpunkt</h3>
+        <p>
+          Jede Sitzung ist individuell auf Dich abgestimmt.
+          Wir nehmen uns Zeit für ein kurzes Vorgespräch, Deine Themen
+          und Ziele – ob Schmerzlinderung, Schlafverbesserung oder einfach
+          eine tiefe Auszeit vom Alltag.
+        </p>
+        <p>
+          Die Behandlung ist sanft, respektvoll und achtsam. Du darfst
+          ankommen, durchatmen und loslassen.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Praxis -->
+  <section id="praxis">
+    <div class="container two-col">
+      <div>
+        <h3 class="section-title">Meine Praxis</h3>
+        <p>
+          Der Mensch steht im Mittelpunkt. Bei mir geht es um Dich:
+          Dein Wohlbefinden, Deine Ruhe, Dein Gleichgewicht.
+        </p>
+        <p>
+          In meiner eigenen Praxis schaffe ich einen Raum, in dem Du Dich
+          geborgen fühlen kannst – warm, ruhig und klar. Die Atmosphäre lädt
+          dazu ein, die Außenwelt kurz loszulassen und in Deine innere
+          Balance zurückzufinden.
+        </p>
+      </div>
+      <div>
+        <img src="bilder/flyer-rueckseite.jpg"
+             alt="Text-Flyer Fussreflexzonenmassage"
+             style="width:100%; border-radius:16px; border:1px solid #e0d4c3; box-shadow:0 8px 18px rgba(0,0,0,0.12);">
+      </div>
+    </div>
+  </section>
+
+  <!-- Geschichte -->
+  <section id="geschichte">
+    <div class="container two-col">
+      <div>
+        <h3 class="section-title">Meine Geschichte</h3>
+        <p>
+          Mein Weg zur Fußreflexzonenmassage begann, als ich selbst erlebt habe,
+          wie sehr Berührung, Achtsamkeit und Ruhe das Wohlbefinden verändern
+          können – gerade in Zeiten von Stress und Schmerzen.
+        </p>
+        <p>
+          Heute begleite ich als diplomierte Fussreflexzonen-Masseurin Menschen,
+          die sich mehr Leichtigkeit, Entspannung und neue Energie wünschen.
+          Jede Behandlung ist für mich eine Begegnung von Mensch zu Mensch –
+          mit Respekt, Herz und einem offenen Ohr.
+        </p>
+        <p>
+          Ich freue mich darauf, Dich kennenzulernen und ein Stück Deines Weges
+          zu mehr Wohlgefühl zu begleiten.
+        </p>
+      </div>
+      <div>
+        <!-- Großes Buddha-/Logo-Bild -->
+        <img src="bilder/buddha-gross.png"
+             alt="Meditativer Buddha als Symbol für Ruhe und Ausgeglichenheit"
+             style="width:100%; max-width:380px; margin:0 auto; display:block; border-radius:18px;">
+      </div>
+    </div>
+  </section>
+
+  <!-- Bilder / Logo -->
+  <section id="bilder">
+    <div class="container">
+      <h3 class="section-title">Logo &amp; Impressionen</h3>
+      <p style="margin-bottom:1.2rem;">
+        Ein paar Eindrücke aus meinen Materialien – sie vermitteln die ruhige,
+        warme Atmosphäre, die Dich in der Praxis erwartet.
+      </p>
+      <div class="gallery">
+        <figure>
+          <img src="bilder/logo-buddha.png" alt="Praxislogo Buddha">
+          <figcaption>Logo – Ruhe, Balance &amp; Achtsamkeit</figcaption>
+        </figure>
+        <figure>
+          <img src="bilder/flyer-vorne.jpg" alt="Werbeflyer Vorderseite">
+          <figcaption>Flyer Vorderseite – Fußreflexzonenmassage</figcaption>
+        </figure>
+        <figure>
+          <img src="bilder/flyer-rueckseite.jpg" alt="Werbeflyer Rückseite">
+          <figcaption>Flyer Rückseite – Informationen zur Anwendung</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- Terminbuchung -->
+  <section id="termin">
+    <div class="container">
+      <div class="booking-box">
+        <div>
+          <h3>Buche Deinen Termin</h3>
+          <p>
+            Du möchtest Deine erste Sitzung vereinbaren oder hast Fragen?
+            Ruf mich gerne an – gemeinsam finden wir einen passenden Termin.
+          </p>
+
+          <p style="font-size:1.1rem; margin:0.8rem 0;">
+            Telefon: <strong><a href="tel:+41799292288">079&nbsp;929&nbsp;22&nbsp;88</a></strong>
+          </p>
+
+          <p class="booking-note">
+            Tipp: Speichere die Nummer direkt in Deinem Handy ab – so kannst Du
+            bei Bedarf ganz spontan Deinen nächsten Entspannungstermin buchen.
+          </p>
+        </div>
+        <div class="booking-visual">
+          <!-- Bild für Terminbuchung, z.B. Kalender oder Handy mit Termin -->
+          <img src="bilder/terminbuchung-kalender.png"
+               alt="Symbolbild Terminbuchung – Kalender und Handy">
+          <p style="margin-top:0.5rem; font-size:0.85rem;">
+            Auf Wunsch sende ich Dir auch Terminerinnerungen.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  Praxis für Fußreflexzonenmassage · Michaela Wettstein ·
+  Telefon <a href="tel:+41799292288">079&nbsp;929&nbsp;22&nbsp;88</a><br>
+  © <span id="year"></span> Michaela Wettstein – Alle Rechte vorbehalten
+</footer>
+
+<script>
+  // aktuelles Jahr im Footer
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>
